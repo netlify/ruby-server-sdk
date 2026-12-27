@@ -249,7 +249,7 @@ module DevCycle
     sig { params(client_uuid: String, options: EventQueueOptions).returns(NilClass) }
     def init_event_queue(client_uuid, options)
       @wasm_mutex.synchronize do
-        options_json = Oj.dump(options)
+        options_json = Oj.dump(options.to_hash, mode: :json)
         client_uuid_addr = malloc_asc_string(client_uuid)
         options_addr = malloc_asc_string(options_json)
         @@stack_tracer = @@stack_tracer_raise

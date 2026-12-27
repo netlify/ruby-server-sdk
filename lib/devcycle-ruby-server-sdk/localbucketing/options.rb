@@ -129,6 +129,19 @@ module DevCycle
       @event_request_chunk_size = event_request_chunk_size
       @logger = logger
     end
+
+    # Leaves the logger out. On Ruby 4.1 a Logger refers to itself through MonitorMixin, and Oj recurses into it
+    def to_hash
+      {
+        event_flush_interval_ms: @event_flush_interval_ms,
+        disable_automatic_event_logging: @disable_automatic_event_logging,
+        disable_custom_event_logging: @disable_custom_event_logging,
+        max_event_queue_size: @max_event_queue_size,
+        flush_event_queue_size: @flush_event_queue_size,
+        events_api_uri: @events_api_uri,
+        event_request_chunk_size: @event_request_chunk_size
+      }
+    end
   end
 
   # @deprecated Use `DevCycle::Options` instead.
